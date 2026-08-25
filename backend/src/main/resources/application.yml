@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/smart_church?createDatabaseIfNotExist=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:church_app}
+    password: ${DB_PASSWORD:church_app_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+app:
+  frontend-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
+  jwt-secret: ${JWT_SECRET:change-this-development-secret-key-before-production-123456}
+  jwt-expiration-minutes: ${JWT_EXPIRATION_MINUTES:480}
+  bootstrap-admin-email: ${APP_ADMIN_EMAIL:}
+  bootstrap-admin-password: ${APP_ADMIN_PASSWORD:}

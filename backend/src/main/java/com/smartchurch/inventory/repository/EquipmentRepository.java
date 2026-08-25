@@ -1,0 +1,1 @@
+package com.smartchurch.inventory.repository; import com.smartchurch.inventory.domain.Equipment;import org.springframework.data.jpa.repository.JpaRepository; public interface EquipmentRepository extends JpaRepository<Equipment,Long>{boolean existsByAssetTagIgnoreCase(String tag);boolean existsByAssetTagIgnoreCaseAndIdNot(String tag,Long id);}

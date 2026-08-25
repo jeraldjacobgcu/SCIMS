@@ -1,0 +1,1 @@
+package com.smartchurch.inventory.api; import jakarta.validation.constraints.NotBlank;import jakarta.validation.constraints.NotNull; public record TransactionRequest(@NotNull Long equipmentId,@NotBlank String personName,String notes){}

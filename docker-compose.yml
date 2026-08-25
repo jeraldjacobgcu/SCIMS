@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: smart_church
+      MYSQL_USER: church_app
+      MYSQL_PASSWORD: church_app_password
+      MYSQL_ROOT_PASSWORD: local_root_password
+    ports: ["3306:3306"]
+    volumes: [smart-church-mysql:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD","mysqladmin","ping","-h","localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  smart-church-mysql:

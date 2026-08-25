@@ -1,0 +1,1 @@
+package com.smartchurch.inventory.api; import com.smartchurch.inventory.domain.EquipmentStatus;import jakarta.validation.constraints.NotBlank; public record EquipmentRequest(@NotBlank String assetTag,@NotBlank String name,@NotBlank String categoryName,String manufacturer,String model,String serialNumber,String location,EquipmentStatus status,String conditionNotes){}

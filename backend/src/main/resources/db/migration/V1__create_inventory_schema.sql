@@ -1,0 +1,6 @@
+CREATE TABLE categories (id BIGINT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(100) NOT NULL UNIQUE);
+CREATE TABLE equipment (id BIGINT AUTO_INCREMENT PRIMARY KEY,asset_tag VARCHAR(50) NOT NULL UNIQUE,name VARCHAR(150) NOT NULL,category_id BIGINT NOT NULL,manufacturer VARCHAR(100),model VARCHAR(100),serial_number VARCHAR(100) UNIQUE,location VARCHAR(120),status VARCHAR(20) NOT NULL DEFAULT 'AVAILABLE',condition_notes VARCHAR(1000),created_at TIMESTAMP(6) NOT NULL,updated_at TIMESTAMP(6) NOT NULL,CONSTRAINT fk_equipment_category FOREIGN KEY(category_id) REFERENCES categories(id),CONSTRAINT chk_equipment_status CHECK(status IN('AVAILABLE','CHECKED_OUT','MAINTENANCE','RETIRED')));
+CREATE INDEX idx_equipment_status ON equipment(status);CREATE INDEX idx_equipment_category ON equipment(category_id);
+CREATE TABLE inventory_transactions (id BIGINT AUTO_INCREMENT PRIMARY KEY,equipment_id BIGINT NOT NULL,type VARCHAR(20) NOT NULL,person_name VARCHAR(150) NOT NULL,notes VARCHAR(500),occurred_at TIMESTAMP(6) NOT NULL,CONSTRAINT fk_transaction_equipment FOREIGN KEY(equipment_id) REFERENCES equipment(id),CONSTRAINT chk_transaction_type CHECK(type IN('CHECK_OUT','CHECK_IN')));
+CREATE INDEX idx_transactions_equipment_time ON inventory_transactions(equipment_id,occurred_at);
+INSERT INTO categories(name) VALUES('Audio'),('Video'),('Lighting'),('Cables & Accessories');
