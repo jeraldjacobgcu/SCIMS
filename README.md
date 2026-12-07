@@ -32,7 +32,4 @@ Flyway owns schema changes in `backend/src/main/resources/db/migration`; Hiberna
 - `GET`, `POST`, and `PATCH /api/users` (Administrator only)
 
 The API uses stateless JWT bearer authentication. Administrators create and deactivate accounts and assign the `ADMIN` or `USER` role. Regular users can view/search inventory and record check-in/check-out transactions, but cannot modify asset records or manage accounts. For production, serve both applications over HTTPS and replace every development secret.
-
-## QR code scanning
-
-Select **Scan QR code** beside the inventory search field and allow camera access. The scanner accepts a QR code containing either a plain asset tag such as `AUD-001` or a URL whose `assetTag` query parameter identifies the asset. When the code is recognized, the inventory list is filtered to the matching record. A manual asset-tag field is available when a camera is unavailable. Camera scanning requires `localhost` during development or HTTPS when hosted.
+# SCIMS
