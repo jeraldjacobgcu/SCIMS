@@ -1,11 +1,11 @@
 package com.smartchurch.inventory.api;
 
 import com.smartchurch.inventory.repository.UserAccountRepository;
-import org.springframework.security.core.AuthenticationException;
 import com.smartchurch.inventory.security.JwtService;
 import jakarta.validation.Valid;
 import org.springframework.security.authentication.*;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.annotation.*;
 
 @RestController @RequestMapping("/api/auth")
