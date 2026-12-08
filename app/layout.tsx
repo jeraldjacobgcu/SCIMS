@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Smart Church Audio & Inventory Management System",
-  description: "Church audio equipment inventory, checkout, and maintenance tracking.",
+  title: "RCD | Smart Church Audio & Inventory Management System",
+  description: "Audio equipment inventory, checkout, and maintenance tracking for Restoration Church of Dallas.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
